@@ -10,6 +10,8 @@
   &nbsp;|&nbsp;
   <a href="docs/Documentacao_RuinasDoReflexo.pdf">Documentação (PDF)</a>
   &nbsp;|&nbsp;
+  <a href="https://drive.google.com/file/d/164k0xp5fazg5k6FmcrwcFXfEnA3gkJyj/view?usp=sharing">Vídeo de apresentação</a>
+  &nbsp;|&nbsp;
   <a href="#como-rodar-o-projeto">Como rodar o projeto</a>
   &nbsp;|&nbsp;
   <a href="#como-o-código-está-organizado">Código</a>
@@ -148,6 +150,10 @@ Isso está no método `RPC_Passo` do `GameManagerMulti.cs` e no método `Resumo`
 As regras das fases 4 e 5 têm **48 testes automáticos** em `Assets/Editor/TestesRegras.cs`. Eles testam parede, cruzar e trocar de lugar, armadilha, zona de luz, portais, mecanismos, pedra, gravidade, alavanca, gemas e as soluções das duas fases (a fase 4 tem solução de 49 passos e a fase 5 de 66).
 
 Para rodar: abra o projeto na Unity e use o menu **Ruinas > Rodar testes das regras**. O resultado aparece no Console.
+
+## Vídeo de apresentação
+
+O vídeo de 5 minutos com a apresentação do jogo e o gameplay está [aqui](https://drive.google.com/file/d/164k0xp5fazg5k6FmcrwcFXfEnA3gkJyj/view?usp=sharing).
 
 ## Tecnologias
 
