@@ -8,6 +8,8 @@
 <p align="center">
   <a href="https://paloma-amaral.github.io/ruinas-do-reflexo/"><b>▶ Jogar no navegador</b></a>
   &nbsp;|&nbsp;
+  <a href="docs/Documentacao_RuinasDoReflexo.pdf">Documentação (PDF)</a>
+  &nbsp;|&nbsp;
   <a href="#como-rodar-o-projeto">Como rodar o projeto</a>
   &nbsp;|&nbsp;
   <a href="#como-o-código-está-organizado">Código</a>
@@ -117,7 +119,7 @@ Assets/
   Editor/      testes automáticos das regras
   Resources/   sons, frutas e portal
   Photon/      biblioteca de rede Photon PUN 2
-docs/imagens/  os prints usados neste README
+docs/          documentação em PDF e os prints usados neste README
 ```
 
 Os arquivos da pasta `Multi`:
