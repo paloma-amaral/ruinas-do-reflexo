@@ -1,0 +1,48 @@
+# Pastas que a Unity cria sozinha (não precisam ir para o GitHub)
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+
+# Arquivos de projeto gerados pela Unity / editor de código
+*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+.vs/
+.vscode/
+.idea/
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+
+# Demonstrações e documentação do Photon (não são usadas no jogo)
+/Assets/Photon/PhotonUnityNetworking/Demos/
+/Assets/Photon/PhotonUnityNetworking/Demos.meta
+/Assets/Photon/PhotonNetworking-Documentation.chm
+/Assets/Photon/PhotonNetworking-Documentation.chm.meta
+
+# Anotações pessoais (não fazem parte do jogo)
+CONTEXTO_PROJETO_PARA_IA.md
+ROTEIRO_*
+
+# Restos de versões antigas e pacote de arte original (não são usados no jogo)
+/Assets/_Recovery/
+/Assets/_Recovery.meta
+/Assets/ParedesFase4.prefab
+/Assets/ParedesFase4.prefab.meta
+/Assets/parede.asset
+/Assets/parede.asset.meta
+/Assets/Pixel Adventure 1/
+/Assets/Pixel Adventure 1.meta
