@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Ruínas do Reflexo</title>
+    <meta name="description" content="Quebra-cabeça 2D em que o seu reflexo copia cada movimento ao contrário. Fases 4 e 5 para dois jogadores.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" href="TemplateData/favicon.ico">
+    <link rel="stylesheet" href="TemplateData/style.css">
+    <style>
+      body { background: #2B2B33; color: #e3e6ec; font-family: Arial, sans-serif; }
+      #unity-container.unity-desktop { position: static; transform: none; width: 960px; max-width: 100%; margin: 16px auto 0; }
+      #unity-canvas { width: 960px !important; height: auto !important; aspect-ratio: 16 / 9; max-width: 100%; }
+      #unity-footer { background: #1e1e24; height: 38px; overflow: hidden; }
+      #unity-build-title { color: #e3e6ec; }
+      #sobre { width: 960px; max-width: 100%; margin: 0 auto; padding: 8px 12px 40px; box-sizing: border-box; line-height: 1.5; }
+      #sobre h1 { font-size: 26px; margin: 18px 0 6px; color: #fff; }
+      #sobre h2 { font-size: 18px; margin: 18px 0 6px; color: #8FB0E0; }
+      #sobre table { border-collapse: collapse; width: 100%; }
+      #sobre td, #sobre th { border: 1px solid #4a4a58; padding: 5px 8px; text-align: left; }
+      #sobre a { color: #F0A8CF; }
+    </style>
+  </head>
+  <body>
+    <div id="unity-container" class="unity-desktop">
+      <canvas id="unity-canvas" width=960 height=540 tabindex="-1"></canvas>
+      <div id="unity-loading-bar">
+        <div id="unity-logo"></div>
+        <div id="unity-progress-bar-empty">
+          <div id="unity-progress-bar-full"></div>
+        </div>
+      </div>
+      <div id="unity-warning"> </div>
+      <div id="unity-footer">
+        <div id="unity-logo-title-footer"></div>
+        <div id="unity-fullscreen-button"></div>
+        <div id="unity-build-title">Ruinas_do_Reflexo</div>
+      </div>
+    </div>
+    <div id="sobre">
+      <h1>Ruínas do Reflexo</h1>
+      <p>Quebra-cabeça 2D em grade: você controla um personagem e o <b>Reflexo</b> dele copia cada movimento, mas ao contrário para os lados, como num espelho.
+         As Fases 1 a 3 são para um jogador. As <b>Fases 4 e 5 são para dois jogadores</b>, que precisam combinar cada passo para levar o Jogador e o Reflexo até as saídas.</p>
+      <h2>Como jogar</h2>
+      <ul>
+        <li>Cada tecla move uma casa. Esquerda e direita ficam invertidas no Reflexo; cima e baixo ficam iguais.</li>
+        <li>Parede bloqueia. Se os dois se cruzam, é derrota. Armadilha mata só o Jogador; zona de luz mata só o Reflexo.</li>
+        <li>Nas Fases 4 e 5 a saída (um portal) fica escondida: ela aparece quando o personagem pisa no seu mecanismo, e só se vence com os dois nos seus portais. Pegar gemas é opcional.</li>
+        <li>No menu: <b>Iniciar</b> (um jogador), <b>Multiplayer online</b> (crie uma sala e mande o código de 4 letras ao amigo) ou <b>Dois jogadores no mesmo PC</b>.</li>
+      </ul>
+      <table>
+        <tr><th>Ação</th><th>Teclas</th></tr>
+        <tr><td>Fases 1 a 3</td><td>Setas ou W A S D</td></tr>
+        <tr><td>Fases 4 e 5 &mdash; Jogador 1</td><td>Esquerda / direita: ← → ou A D</td></tr>
+        <tr><td>Fases 4 e 5 &mdash; Jogador 2</td><td>Cima / baixo: ↑ ↓ ou W S</td></tr>
+        <tr><td>Reiniciar / próxima fase / menu</td><td>R / ENTER / ESC</td></tr>
+        <tr><td>Balões de aviso (Fases 4 e 5)</td><td>1 (Espera!), 2 (Agora!), 3 (Cuidado!)</td></tr>
+      </table>
+      <p>Se o multiplayer online mostrar “Sem conexão com o servidor”, sua rede pode estar bloqueando o servidor do jogo: tente outra rede ou use <b>Dois jogadores no mesmo PC</b>.</p>
+      <p>Clique no jogo uma vez antes de jogar, para o teclado funcionar. Funciona melhor no computador (Chrome, Edge ou Firefox), com som ligado.</p>
+      <p>Código-fonte: <a href="https://github.com/paloma-amaral/ruinas-do-reflexo">github.com/paloma-amaral/ruinas-do-reflexo</a>.
+         Projeto de Paloma Amaral, Desenvolvimento de Games, UNAERP.</p>
+    </div>
+    <script>
+      var canvas = document.querySelector("#unity-canvas");
+
+      // Shows a temporary message banner/ribbon for a few seconds, or
+      // a permanent error message on top of the canvas if type=='error'.
+      // If type=='warning', a yellow highlight color is used.
+      // Modify or remove this function to customize the visually presented
+      // way that non-critical warnings and error messages are presented to the
+      // user.
+      function unityShowBanner(msg, type) {
+        var warningBanner = document.querySelector("#unity-warning");
+        function updateBannerVisibility() {
+          warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
+        }
+        var div = document.createElement('div');
+        div.innerHTML = msg;
+        warningBanner.appendChild(div);
+        if (type == 'error') div.style = 'background: red; padding: 10px;';
+        else {
+          if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
+          setTimeout(function() {
+            warningBanner.removeChild(div);
+            updateBannerVisibility();
+          }, 5000);
+        }
+        updateBannerVisibility();
+      }
+
+      var buildUrl = "Build";
+      var loaderUrl = buildUrl + "/BuildWeb.loader.js";
+      var config = {
+        arguments: [],
+        dataUrl: buildUrl + "/BuildWeb.data",
+        frameworkUrl: buildUrl + "/BuildWeb.framework.js",
+        codeUrl: buildUrl + "/BuildWeb.wasm",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "DefaultCompany",
+        productName: "Ruinas_do_Reflexo",
+        productVersion: "1.0",
+        showBanner: unityShowBanner,
+        // errorHandler: function(err, url, line) {
+        //    alert("error " + err + " occurred at line " + line);
+        //    // Return 'true' if you handled this error and don't want Unity
+        //    // to process it further, 'false' otherwise.
+        //    return true;
+        // },
+      };
+
+      // By default, Unity keeps WebGL canvas render target size matched with
+      // the DOM size of the canvas element (scaled by window.devicePixelRatio)
+      // Set this to false if you want to decouple this synchronization from
+      // happening inside the engine, and you would instead like to size up
+      // the canvas DOM size and WebGL render target sizes yourself.
+      // config.matchWebGLToCanvasSize = false;
+
+      // If you would like all file writes inside Unity Application.persistentDataPath
+      // directory to automatically persist so that the contents are remembered when
+      // the user revisits the site the next time, uncomment the following line:
+      // config.autoSyncPersistentDataPath = true;
+      // This autosyncing is currently not the default behavior to avoid regressing
+      // existing user projects that might rely on the earlier manual
+      // JS_FileSystem_Sync() behavior, but in future Unity version, this will be
+      // expected to change.
+
+      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+        // Mobile device style: fill the whole browser client area with the game canvas:
+
+        var meta = document.createElement('meta');
+        meta.name = 'viewport';
+        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
+        document.getElementsByTagName('head')[0].appendChild(meta);
+        document.querySelector("#unity-container").className = "unity-mobile";
+        canvas.className = "unity-mobile";
+
+        // To lower canvas resolution on mobile devices to gain some
+        // performance, uncomment the following line:
+        // config.devicePixelRatio = 1;
+
+
+      } else {
+        // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
+        canvas.style.width = "960px";
+        canvas.style.height = "540px";
+      }
+
+      document.querySelector("#unity-loading-bar").style.display = "block";
+
+      var script = document.createElement("script");
+      script.src = loaderUrl;
+      script.onload = () => {
+        createUnityInstance(canvas, config, (progress) => {
+          document.querySelector("#unity-progress-bar-full").style.width = 100 * progress + "%";
+              }).then((unityInstance) => {
+                document.querySelector("#unity-loading-bar").style.display = "none";
+                document.querySelector("#unity-fullscreen-button").onclick = () => {
+                  unityInstance.SetFullscreen(1);
+                };
+
+              }).catch((message) => {
+                alert(message);
+              });
+            };
+
+      document.body.appendChild(script);
+
+    </script>
+  </body>
+</html>
